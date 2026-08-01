@@ -1,0 +1,17 @@
+---
+- name: Install NGINX on Web Servers
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install NGINX
+      dnf:
+        name: nginx
+        state: present
+
+    - name: Start NGINX
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
